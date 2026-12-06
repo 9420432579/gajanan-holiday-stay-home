@@ -1,0 +1,20 @@
+{
+  "name": "gajanan-holiday-home",
+  "version": "1.0.0",
+  "description": "Gajanan Holiday Home website and Hotel Management System learning project using HTML, CSS, JavaScript, Express and MySQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "express-session": "^1.19.0",
+    "multer": "^2.4.0",
+    "mysql2": "^3.24.6",
+    "nodemailer": "^10.3.1",
+    "pdfkit": "^0.20.2"
+  }
+}

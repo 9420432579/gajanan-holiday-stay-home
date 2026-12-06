@@ -1,0 +1,1170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#103f3b">
+
+  <title>Admin Dashboard | Gajanan Holiday Home</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/admin/dashboard.css">
+  <!-- CHECK-OUT NOTIFICATION SCRIPT -->
+  <script src="/admin/dashboard.js" defer></script>
+
+  <style>
+    /* Check-out notification styles */
+    .admin-topbar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .checkout-notification-wrap {
+      position: relative;
+    }
+
+    .checkout-notification-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid #d9e5df;
+      border-radius: 12px;
+      background: #fff;
+      color: #103f3b;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checkout-notification-btn:hover {
+      background: #f0f7f3;
+    }
+
+    .checkout-bell {
+      font-size: 21px;
+      line-height: 1;
+    }
+
+    .checkout-notification-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 5px;
+      border-radius: 50px;
+      background: #c83c32;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .checkout-notification-count[hidden],
+    .checkout-notification-panel[hidden] {
+      display: none !important;
+    }
+
+    .checkout-notification-panel {
+      position: absolute;
+      z-index: 1000;
+      top: calc(100% + 12px);
+      right: 0;
+      width: min(370px, calc(100vw - 32px));
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #dfe8e3;
+      border-radius: 16px;
+      box-shadow: 0 14px 40px rgba(16, 63, 59, 0.17);
+    }
+
+    .checkout-notification-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px;
+      border-bottom: 1px solid #edf1ee;
+    }
+
+    .checkout-notification-heading strong {
+      color: #103f3b;
+      font-size: 16px;
+    }
+
+    .checkout-notification-heading p {
+      margin: 5px 0 0;
+      color: #718078;
+      font-size: 12px;
+    }
+
+    #closeCheckoutNotifications {
+      border: 0;
+      background: transparent;
+      color: #52635b;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .checkout-notification-list {
+      max-height: 340px;
+      overflow-y: auto;
+    }
+
+    .checkout-notification-item {
+      padding: 15px 17px;
+      border-bottom: 1px solid #edf1ee;
+    }
+
+    .checkout-notification-item:last-child {
+      border-bottom: 0;
+    }
+
+    .checkout-notification-item strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #183f37;
+      overflow-wrap: anywhere;
+    }
+
+    .checkout-notification-item p {
+      margin: 4px 0;
+      color: #66756d;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .checkout-today-label {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 4px 8px;
+      border-radius: 20px;
+      background: #fff2d9;
+      color: #8a5700;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .checkout-notification-empty {
+      padding: 20px 17px;
+      color: #66756d;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .checkout-notification-refresh {
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-top: 1px solid #edf1ee;
+      background: #f7faf8;
+      color: #103f3b;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checkout-notification-refresh:hover {
+      background: #eaf3ed;
+    }
+
+    /* Room status dialog basic layout */
+    .room-status-dialog,
+    .room-details-dialog {
+      width: min(900px, calc(100% - 30px));
+      max-height: 85vh;
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      color: #183f37;
+      background: #fff;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .room-details-dialog {
+      width: min(600px, calc(100% - 30px));
+    }
+
+    .room-status-dialog::backdrop,
+    .room-details-dialog::backdrop {
+      background: rgba(10, 30, 27, 0.65);
+      backdrop-filter: blur(3px);
+    }
+
+    .room-status-dialog-content,
+    .room-details-dialog-content {
+      padding: 24px;
+      overflow-y: auto;
+      max-height: 85vh;
+    }
+
+    .room-status-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .room-status-heading h2 {
+      margin: 0;
+    }
+
+    .room-status-heading .eyebrow {
+      margin-bottom: 7px;
+    }
+
+    .room-status-close {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border: 0;
+      border-radius: 10px;
+      background: #f0f4f1;
+      color: #103f3b;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    .room-status-legend {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      color: #52635b;
+      font-size: 13px;
+    }
+
+    .room-status-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .room-status-dot {
+      width: 11px;
+      height: 11px;
+      display: inline-block;
+      border-radius: 50%;
+    }
+
+    .room-status-dot.available {
+      background: #229b62;
+    }
+
+    .room-status-dot.booked {
+      background: #d74747;
+    }
+
+    .room-status-group {
+      margin-top: 22px;
+    }
+
+    .room-status-group h3 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .room-status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(95px, 1fr));
+      gap: 12px;
+    }
+
+    .room-status-card {
+      min-height: 75px;
+      padding: 12px;
+      border: 1px solid #dce8df;
+      border-radius: 12px;
+      background: #e9f8ef;
+      color: #17663d;
+      cursor: pointer;
+      text-align: center;
+      font: inherit;
+    }
+
+    .room-status-card.booked {
+      border-color: #f0cccc;
+      background: #fff0f0;
+      color: #b52f2f;
+    }
+
+    .room-status-card strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .room-status-card span {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .room-status-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.09);
+    }
+
+    .room-details-content {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .room-detail-item {
+      padding: 13px;
+      border-radius: 10px;
+      background: #f3f7f4;
+      overflow-wrap: anywhere;
+    }
+
+    .room-detail-item span {
+      display: block;
+      margin-bottom: 5px;
+      color: #718078;
+      font-size: 12px;
+    }
+
+    .room-detail-item strong {
+      color: #183f37;
+      font-size: 14px;
+    }
+
+    .room-stat-clickable {
+      cursor: pointer;
+    }
+
+    .room-stat-clickable:focus-visible {
+      outline: 3px solid #229b62;
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .admin-topbar-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .checkout-notification-btn {
+        padding: 9px 10px;
+      }
+
+      .checkout-notification-panel {
+        right: auto;
+        left: 0;
+      }
+
+      .room-status-dialog-content,
+      .room-details-dialog-content {
+        padding: 17px;
+      }
+
+      .room-details-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview">
+      <div class="brand-icon">G</div>
+      <div class="brand-copy">
+        <h2>Gajanan</h2>
+        <small>HOLIDAY HOME</small>
+      </div>
+    </a>
+
+    <p class="nav-label">MAIN MENU</p>
+
+    <nav aria-label="Admin navigation">
+      <a href="#overview" class="nav-link active">▦ Overview</a>
+      <a href="#rooms" class="nav-link">▤ Room Management</a>
+      <a href="#photos" class="nav-link">▧ Photo Gallery</a>
+      <a href="#bookings" class="nav-link">▣ Booking Requests</a>
+      <a href="#directBooking" class="nav-link">＋ Direct Booking</a>
+      <a href="/reviews.html" class="nav-link">☆ Guest Reviews</a>
+      <a href="/employee/employees.html" class="nav-link">
+        ♙ Employee Management
+      </a>
+      <a href="#emailSettings" class="nav-link">✉ Email Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <span class="status-dot"></span>
+      <div>
+        <strong>Admin Panel</strong>
+        <small>Property management</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- TOP BAR + CHECK-OUT NOTIFICATION -->
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">GAJANAN HOLIDAY HOME / ADMIN</p>
+        <h1>Dashboard</h1>
+        <p class="muted">Manage rooms, bookings and hotel gallery.</p>
+      </div>
+
+      <div class="admin-topbar-actions">
+        <div class="checkout-notification-wrap">
+          <button
+            type="button"
+            id="checkoutNotificationBtn"
+            class="checkout-notification-btn"
+            aria-label="Today's check-out notifications"
+            aria-expanded="false"
+            aria-controls="checkoutNotificationPanel"
+          >
+            <span class="checkout-bell" aria-hidden="true">🔔</span>
+            <span>Notifications</span>
+            <span
+              id="checkoutNotificationCount"
+              class="checkout-notification-count"
+              hidden
+            >0</span>
+          </button>
+
+          <div
+            id="checkoutNotificationPanel"
+            class="checkout-notification-panel"
+            hidden
+          >
+            <div class="checkout-notification-heading">
+              <div>
+                <strong>Today's Check-outs</strong>
+                <p id="checkoutNotificationSubtitle">Loading...</p>
+              </div>
+
+              <button
+                type="button"
+                id="closeCheckoutNotifications"
+                aria-label="Close notifications"
+              >×</button>
+            </div>
+
+            <div
+              id="checkoutNotificationList"
+              class="checkout-notification-list"
+              aria-live="polite"
+            >
+              <p class="checkout-notification-empty">
+                Loading check-outs...
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="refreshCheckoutNotifications"
+              class="checkout-notification-refresh"
+            >
+              ↻ Refresh notifications
+            </button>
+          </div>
+        </div>
+
+        <button id="logoutBtn" class="logout-btn" type="button">
+          Logout ↗
+        </button>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="welcome">
+      <div class="welcome-content">
+        <p class="eyebrow light">PROPERTY MANAGEMENT</p>
+        <h2>Welcome to your dashboard</h2>
+        <p>Manage your holiday home from one place.</p>
+        <a class="welcome-link" href="#rooms">Manage rooms →</a>
+      </div>
+      <div class="welcome-mark">G</div>
+    </section>
+
+    <!-- DASHBOARD STATISTICS -->
+    <section class="stats-grid">
+
+      <article
+        class="stat-card room-stat-clickable"
+        id="openRoomStatus"
+        role="button"
+        tabindex="0"
+        aria-haspopup="dialog"
+        aria-controls="roomStatusDialog"
+      >
+        <span class="stat-label">TOTAL ROOMS</span>
+        <h2 id="roomCount">—</h2>
+        <p>Registered rooms · Click to view ↗</p>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">PUBLISHED PHOTOS</span>
+        <h2 id="photoCount">—</h2>
+        <p>Gallery images</p>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">GUEST REVIEWS</span>
+        <h2 id="reviewCount">—</h2>
+        <p>Guest feedback</p>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">BOOKING REQUESTS</span>
+        <h2 id="bookingCount">—</h2>
+        <p>All booking records</p>
+      </article>
+
+    </section>
+
+    <!-- ROOM STATUS DIALOG -->
+    <dialog
+      id="roomStatusDialog"
+      class="room-status-dialog"
+      aria-labelledby="roomStatusTitle"
+    >
+      <div class="room-status-dialog-content">
+
+        <div class="room-status-heading">
+          <div>
+            <p class="eyebrow">ROOM AVAILABILITY</p>
+            <h2 id="roomStatusTitle">Room Booking Status</h2>
+            <p class="muted">Today's room availability</p>
+          </div>
+
+          <button
+            type="button"
+            id="closeRoomStatusDialog"
+            class="room-status-close"
+            aria-label="Close room status"
+          >×</button>
+        </div>
+
+        <div class="room-status-legend">
+          <span>
+            <i class="room-status-dot available"></i>
+            Available
+          </span>
+
+          <span>
+            <i class="room-status-dot booked"></i>
+            Booked
+          </span>
+        </div>
+
+        <p
+          id="roomBookingStatusMessage"
+          class="message"
+          role="status"
+        ></p>
+
+        <!-- COTTAGE -->
+        <section class="room-status-group">
+          <h3>
+            Cottage
+            <span id="cottageRoomSummary"></span>
+          </h3>
+          <div id="cottageRoomStatus" class="room-status-grid">
+            <p>Loading rooms...</p>
+          </div>
+        </section>
+
+        <!-- DELUXE -->
+        <section class="room-status-group">
+          <h3>
+            Deluxe
+            <span id="deluxeRoomSummary"></span>
+          </h3>
+          <div id="deluxeRoomStatus" class="room-status-grid">
+            <p>Loading rooms...</p>
+          </div>
+        </section>
+
+        <!-- PREMIUM DELUXE -->
+        <section class="room-status-group">
+          <h3>
+            Premium Deluxe
+            <span id="premiumDeluxeRoomSummary"></span>
+          </h3>
+          <div id="premiumDeluxeRoomStatus" class="room-status-grid">
+            <p>Loading rooms...</p>
+          </div>
+        </section>
+
+      </div>
+    </dialog>
+
+    <!-- INDIVIDUAL ROOM DETAILS DIALOG -->
+    <dialog
+      id="roomDetailsDialog"
+      class="room-details-dialog"
+      aria-labelledby="roomDetailsTitle"
+    >
+      <div class="room-details-dialog-content">
+
+        <div class="room-status-heading">
+          <div>
+            <p class="eyebrow">ROOM INFORMATION</p>
+            <h2 id="roomDetailsTitle">Room Details</h2>
+          </div>
+
+          <button
+            type="button"
+            id="closeRoomDetailsDialog"
+            class="room-status-close"
+            aria-label="Close room details"
+          >×</button>
+        </div>
+
+        <div
+          id="roomDetailsContent"
+          class="room-details-content"
+        >
+          <p>Select a room to view details.</p>
+        </div>
+
+      </div>
+    </dialog>
+
+    <!-- ROOM MANAGEMENT -->
+    <section id="rooms" class="panel">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ACCOMMODATION</p>
+          <h2>Room Management</h2>
+          <p class="muted">View rooms and update their nightly prices.</p>
+        </div>
+        <button
+  type="button"
+  id="openBulkPriceModal"
+  class="primary-btn"
+>
+  ₹ Bulk Price Update
+</button>
+        
+
+        <div class="room-filters">
+          <label for="roomTypeFilter">Filter by Room Type</label>
+          <select id="roomTypeFilter">
+            <option value="all">All Rooms</option>
+            <option value="Cottage">Cottage</option>
+            <option value="Deluxe">Deluxe</option>
+            <option value="Premium Deluxe">Premium Deluxe</option>
+          </select>
+        </div>
+
+        <button class="secondary-btn" id="refreshRooms" type="button">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+  <tr>
+    <th>Room No.</th>
+    <th>Room Type</th>
+    <th>AC Price / Night</th>
+    <th>Non-AC Price / Night</th>
+    <th>Status</th>
+  </tr>
+</thead>
+  <tbody id="roomsTable">
+  <tr><td colspan="5">Loading rooms...</td></tr>
+</tbody>
+
+        </table>
+      </div>
+
+      <p id="roomsMessage" class="message" role="status"></p>
+    </section>
+
+
+<!-- BULK PRICE UPDATE DIALOG -->
+<dialog
+  id="bulkPriceModal"
+  class="bulk-price-dialog"
+  aria-labelledby="bulkPriceModalTitle"
+>
+  <div class="bulk-price-dialog-content">
+
+    <div class="room-status-heading">
+      <div>
+        <p class="eyebrow">ROOM MANAGEMENT</p>
+        <h2 id="bulkPriceModalTitle">Bulk Price Update</h2>
+        <p class="muted">Update nightly prices for multiple rooms.</p>
+      </div>
+
+      <button
+        type="button"
+        id="closeBulkPriceModal"
+        class="room-status-close"
+        aria-label="Close bulk price update"
+      >×</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="bulkRoomType">Room Type</label>
+        <select id="bulkRoomType">
+          <option value="all">All Room Types</option>
+          <option value="Cottage">Cottage</option>
+          <option value="Deluxe">Deluxe</option>
+          <option value="Premium Deluxe">Premium Deluxe</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="bulkAcType">AC Type</label>
+        <select id="bulkAcType">
+          <option value="all">All AC Types</option>
+          <option value="AC">AC</option>
+          <option value="Non-AC">Non-AC</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="bulkPrice">New Price Per Night (₹)</label>
+        <input
+          type="number"
+          id="bulkPrice"
+          min="0.01"
+          max="1000000"
+          step="0.01"
+          placeholder="Enter new price"
+        >
+      </div>
+    </div>
+
+    <p id="bulkPriceMessage" class="message" role="status"></p>
+
+    <div class="dialog-actions">
+      <button
+        type="button"
+        id="cancelBulkPriceModal"
+        class="secondary-btn"
+      >Cancel</button>
+
+      <button
+        type="button"
+        id="bulkUpdatePriceBtn"
+        class="primary-btn"
+      >Update Selected Room Prices</button>
+    </div>
+
+  </div>
+</dialog>
+
+
+    <!-- PHOTO GALLERY -->
+    <section id="photos" class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PROPERTY GALLERY</p>
+          <h2>Photo Gallery Management</h2>
+          <p class="muted">Upload, approve and delete hotel photos.</p>
+        </div>
+
+        <button class="secondary-btn" id="refreshPhotos" type="button">
+          ↻ Refresh Gallery
+        </button>
+      </div>
+
+      <div class="upload-box">
+        <div>
+          <strong>Upload hotel photos</strong>
+          <p class="muted">JPG, PNG or WebP. Maximum 12 images, 5 MB each.</p>
+        </div>
+
+        <div class="upload-controls">
+          <input
+            id="photoFiles"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+          >
+          <button id="uploadBtn" class="primary-btn" type="button">
+            Upload Photos
+          </button>
+        </div>
+      </div>
+
+      <p id="photosMessage" class="message" role="status"></p>
+
+      <div class="section-heading photo-section-heading">
+        <div>
+          <h3>Pending Approval</h3>
+          <p class="muted">Approve or reject uploaded photos.</p>
+        </div>
+        <button class="secondary-btn" id="refreshPendingPhotos" type="button">
+          ↻ Refresh Pending
+        </button>
+      </div>
+
+      <p id="pendingPhotosMessage" class="message" role="status"></p>
+      <div id="pendingPhotosGrid" class="photos-grid">
+        <p>Loading pending photos...</p>
+      </div>
+
+      <hr class="section-divider">
+
+      <div class="published-photos-header">
+        <div>
+          <h3>Published Photos</h3>
+          <p class="muted">Photos visible in the public gallery.</p>
+          <p id="publishedPhotosCount" class="muted">Loading photos...</p>
+        </div>
+
+        <button
+          id="togglePublishedPhotos"
+          class="secondary-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="photosGrid"
+        >
+          View All Photos
+        </button>
+      </div>
+
+      <div id="photosGrid" class="photos-grid compact-photos">
+        <p>Loading published photos...</p>
+      </div>
+    </section>
+
+
+<!-- BOOKING REQUESTS -->
+<section id="bookings" class="panel">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">RESERVATIONS</p>
+      <h2>Booking Requests</h2>
+      <p class="muted">
+        Double-click a booking row to edit its status.
+        Select bookings using checkboxes to delete multiple records.
+      </p>
+    </div>
+
+    <button class="secondary-btn" id="refreshBookings" type="button">
+      ↻ Refresh Bookings
+    </button>
+  </div>
+
+  <div class="booking-filters">
+    <div class="booking-filter-field">
+      <label for="bookingFilter">Filter bookings</label>
+      <select id="bookingFilter">
+        <option value="all">All bookings</option>
+        <option value="pending">Pending</option>
+        <option value="confirmed">Confirmed</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+
+    <div class="booking-search-field">
+      <label for="bookingSearch">Search bookings</label>
+      <input
+        type="search"
+        id="bookingSearch"
+        placeholder="Booking ID, guest name, phone, room..."
+        autocomplete="off"
+        aria-label="Search bookings by ID, guest, phone or room"
+      >
+    </div>
+  </div>
+
+  <!-- MULTIPLE DELETE CONTROLS -->
+  <div class="booking-selection-toolbar">
+    <span id="selectedBookingCount" aria-live="polite">
+      0 bookings selected
+    </span>
+
+    <button
+      type="button"
+      id="deleteSelectedBookings"
+      class="delete-booking-btn"
+      disabled
+    >
+      Delete Selected
+    </button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <input
+              type="checkbox"
+              id="selectAllBookings"
+              aria-label="Select all visible bookings"
+              title="Select all visible bookings"
+            >
+          </th>
+          <th>Booking ID</th>
+          <th>Guest Name</th>
+          <th>Phone</th>
+          <th>Room No.</th>
+          <th>Room Type</th>
+          <th>AC Type</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+          <th>Guests</th>
+          <th>Status</th>
+          <th>Room Charge</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+
+      <tbody id="bookingsTable">
+        <tr>
+          <td colspan="13">Loading booking requests...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p id="bookingsMessage" class="message" role="status"></p>
+</section>
+
+
+    <!-- ADMIN DIRECT BOOKING -->
+    <section id="directBooking" class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ADMIN RESERVATIONS</p>
+          <h2>Create Direct Booking</h2>
+          <p class="muted">
+            Create a booking for a guest directly from the admin panel.
+          </p>
+        </div>
+      </div>
+
+      <form id="directBookingForm" class="booking-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="directFirstName">First Name *</label>
+            <input id="directFirstName" name="firstName" required maxlength="100">
+          </div>
+
+          <div class="form-field">
+            <label for="directMiddleName">Middle Name</label>
+            <input id="directMiddleName" name="middleName" maxlength="100">
+          </div>
+
+          <div class="form-field">
+            <label for="directLastName">Last Name *</label>
+            <input id="directLastName" name="lastName" required maxlength="100">
+          </div>
+
+          <div class="form-field">
+            <label for="directPhone">Phone</label>
+            <input id="directPhone" name="phone" type="tel" maxlength="20">
+          </div>
+
+          <div class="form-field">
+            <label for="directEmail">Email</label>
+            <input id="directEmail" name="email" type="email" maxlength="100">
+          </div>
+
+          <div class="form-field">
+            <label for="directAddress">Address</label>
+            <input id="directAddress" name="address" maxlength="200">
+          </div>
+
+          <div class="form-field">
+            <label for="directRoomType">Room Type *</label>
+            <select id="directRoomType" name="roomType" required>
+              <option value="Cottage">Cottage</option>
+              <option value="Deluxe">Deluxe</option>
+              <option value="Premium Deluxe">Premium Deluxe</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="directAcType">AC Type *</label>
+            <select id="directAcType" name="acType" required>
+              <option value="Non-AC">Non-AC</option>
+              <option value="AC">AC</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="directCheckIn">Check-in *</label>
+            <input id="directCheckIn" name="checkIn" type="date" required>
+          </div>
+
+          <div class="form-field">
+            <label for="directCheckOut">Check-out *</label>
+            <input id="directCheckOut" name="checkOut" type="date" required>
+          </div>
+
+          <div class="form-field">
+            <label for="directGuests">Guests *</label>
+            <input id="directGuests" name="guests" type="number" min="1" max="4" value="1" required>
+          </div>
+
+          <div class="form-field">
+            <label for="directRoomCount">Rooms *</label>
+            <input id="directRoomCount" name="roomCount" type="number" min="1" value="1" required>
+          </div>
+        </div>
+
+        <p id="directBookingMessage" class="message" role="status"></p>
+
+        <button class="primary-btn" id="createDirectBooking" type="submit">
+          Create Booking
+        </button>
+      </form>
+    </section>
+
+    <!-- EMAIL CONFIGURATION -->
+    <section id="emailSettings" class="panel">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">EMAIL MANAGEMENT</p>
+          <h2>Email Configuration</h2>
+          <p class="muted">
+            Manage Gmail SMTP connection and email notifications.
+          </p>
+        </div>
+      </div>
+
+      <div class="upload-box">
+        <div>
+          <strong>Gmail SMTP Configuration</strong>
+          <p class="muted">
+            SMTP credentials are securely managed through the server .env file.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label>SMTP Provider</label>
+          <input type="text" value="Gmail SMTP" readonly>
+        </div>
+
+        <div class="form-field">
+          <label>SMTP Host</label>
+          <input type="text" value="smtp.gmail.com" readonly>
+        </div>
+
+        <div class="form-field">
+          <label>SMTP Port</label>
+          <input type="text" value="587" readonly>
+        </div>
+
+        <div class="form-field">
+          <label>SMTP Security</label>
+          <input type="text" value="STARTTLS" readonly>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h3>Connection Status</h3>
+          <p id="emailConnectionStatus" class="muted">
+            Not tested yet.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          id="testEmailBtn"
+          class="primary-btn"
+        >
+          Test Email Connection
+        </button>
+      </div>
+
+      <div class="form-field">
+        <label for="testEmailAddress">Test Email Recipient</label>
+        <input
+          type="email"
+          id="testEmailAddress"
+          placeholder="Enter email address"
+        >
+      </div>
+
+      <p id="emailSettingsMessage" class="message" role="status"></p>
+
+      <hr class="section-divider">
+
+      <h3>Email Notifications</h3>
+
+      <div class="form-field">
+        <label>New Booking Request</label>
+        <input type="text" value="Admin + Customer" readonly>
+      </div>
+
+      <div class="form-field">
+        <label>Booking Confirmed</label>
+        <input type="text" value="Customer Email" readonly>
+      </div>
+
+      <div class="form-field">
+        <label>Booking Cancelled</label>
+        <input type="text" value="Customer Email" readonly>
+      </div>
+
+      <div class="form-field">
+        <label>Direct Admin Booking</label>
+        <input type="text" value="Customer Email" readonly>
+      </div>
+
+    </section>
+
+    <footer class="dashboard-footer">
+      <p><strong>Gajanan Holiday Home</strong> · Admin Panel</p>
+      <a href="#overview">Back to top ↑</a>
+    </footer>
+
+  </main>
+
+  <!-- EDIT BOOKING STATUS DIALOG -->
+  <dialog id="bookingEditDialog" class="edit-dialog">
+    <form id="bookingEditForm">
+      <h2>Edit Booking Status</h2>
+      <p id="editBookingDetails" class="muted"></p>
+
+      <input id="editBookingId" type="hidden">
+
+      <div class="form-field">
+        <label for="editBookingStatus">Booking Status</label>
+        <select id="editBookingStatus" required>
+          <option value="Pending">Pending</option>
+          <option value="Confirmed">Confirmed</option>
+        </select>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="cancelBookingEdit" class="secondary-btn" type="button">
+          Cancel
+        </button>
+        <button class="primary-btn" type="submit">
+          Save Changes
+        </button>
+      </div>
+    </form>
+  </dialog>
+  </body>
+</html>

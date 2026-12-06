@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+    content="Enjoy delicious food at Gajanan Holiday Home Canteen, Tarkarli.">
+
+  <meta name="theme-color" content="#123f38">
+
+  <title>Canteen | Gajanan Holiday Home</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/Canteen/canteen-pages.css">
+
+  <!-- JavaScript -->
+  <script src="/Canteen/canteen-pages.js" defer></script>
+  <script src="/public/theme.js" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="cn-header">
+
+    <a href="/" class="cn-logo">
+      GH <span>CANTEEN</span>
+    </a>
+
+    <button
+      class="cn-menu-toggle"
+      id="cnMenuToggle"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="cnNav">
+      ☰
+    </button>
+
+    <nav class="cn-nav" id="cnNav">
+      <a href="/">Home</a>
+      <a href="/rooms.html">Stay</a>
+      <a href="/Canteen/canteen.html" class="active">Canteen</a>
+      <a href="#food-menu">Food Menu</a>
+      <a href="#canteen-gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+
+      <a
+        href="https://wa.me/919422124838"
+        class="cn-nav-enquire"
+        target="_blank"
+        rel="noopener">
+        Enquire
+      </a>
+    </nav>
+
+  </header>
+
+  <main>
+
+    <!-- HERO GALLERY -->
+    <section class="cn-gallery-section" id="canteen-gallery">
+
+      <div class="cn-gallery-heading">
+        <span class="cn-eyebrow">WELCOME TO OUR CANTEEN</span>
+
+        <h1>
+          Delicious Food.<br>
+          Beautiful Memories.
+        </h1>
+
+        <p>
+          Experience authentic Konkan flavours at
+          Gajanan Holiday Home.
+        </p>
+      </div>
+
+      <div class="cn-gallery-grid">
+
+        <div class="cn-gallery-photo cn-photo-large">
+          <img
+            src="/img/canteen/canteen-1.jpg"
+            alt="Gajanan Holiday Home Canteen">
+        </div>
+
+        <div class="cn-gallery-photo">
+          <img
+            src="/img/canteen/canteen-2.jpg"
+            alt="Freshly prepared canteen food">
+        </div>
+
+        <div class="cn-gallery-photo">
+          <img
+            src="/img/canteen/canteen-3.jpg"
+            alt="Traditional Konkan food">
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FOOD MENU -->
+    <section class="cn-menu-section" id="food-menu">
+
+      <div class="cn-section-heading">
+        <div>
+          <span class="cn-eyebrow">WHAT'S COOKING</span>
+          <h2>Explore Our Menu</h2>
+        </div>
+
+        <p>Discover a selection of our food options.</p>
+      </div>
+
+      <!-- SEARCH AND FILTERS -->
+      <div class="cn-menu-controls">
+
+        <input
+          type="search"
+          id="cnMenuSearch"
+          placeholder="Search food..."
+          aria-label="Search food">
+
+        <div class="cn-filter-buttons">
+
+          <button class="cn-filter-btn active" data-category="all">
+            All
+          </button>
+
+          <button class="cn-filter-btn" data-category="veg">
+            Veg
+          </button>
+
+          <button class="cn-filter-btn" data-category="non-veg">
+            Non-Veg
+          </button>
+
+          <button class="cn-filter-btn" data-category="seafood">
+            Seafood
+          </button>
+
+          <button class="cn-filter-btn" data-category="beverages">
+            Beverages
+          </button>
+
+        </div>
+      </div>
+
+      <!-- FOOD CARDS -->
+      <div class="cn-food-grid" id="cnFoodGrid">
+
+        <!-- VEG THALI -->
+        <article class="cn-food-card"
+          data-category="veg"
+          data-name="veg thali">
+
+          <img src="/img/canteen/veg thali.jpg" alt="Veg Thali">
+
+          <div class="cn-food-info">
+            <span class="cn-food-tag">VEG</span>
+            <h3>Veg Thali</h3>
+            <p>A satisfying traditional vegetarian meal.</p>
+
+            <a
+              href="https://wa.me/919422124838?text=Hello%2C%20I%20want%20to%20enquire%20about%20Veg%20Thali."
+              target="_blank"
+              rel="noopener">
+              Enquire on WhatsApp ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- PANEER -->
+        <article class="cn-food-card"
+          data-category="veg"
+          data-name="paneer dish">
+
+          <img src="/img/canteen/paneer.jpg" alt="Paneer Dish">
+
+          <div class="cn-food-info">
+            <span class="cn-food-tag">VEG</span>
+            <h3>Paneer Dish</h3>
+            <p>Delicious paneer preparation with Indian spices.</p>
+
+            <a
+              href="https://wa.me/919422124838?text=Hello%2C%20I%20want%20to%20enquire%20about%20Paneer%20Dish."
+              target="_blank"
+              rel="noopener">
+              Enquire on WhatsApp ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- CHICKEN -->
+        <article class="cn-food-card"
+          data-category="non-veg"
+          data-name="chicken thali">
+
+          <img src="/img/canteen/chekan thali.jpg" alt="Chicken Thali">
+
+          <div class="cn-food-info">
+            <span class="cn-food-tag">NON-VEG</span>
+            <h3>Chicken Thali</h3>
+            <p>A hearty chicken meal with authentic flavours.</p>
+
+            <a
+              href="https://wa.me/919422124838?text=Hello%2C%20I%20want%20to%20enquire%20about%20Chicken%20Thali."
+              target="_blank"
+              rel="noopener">
+              Enquire on WhatsApp ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- EGG CURRY -->
+        <article class="cn-food-card"
+          data-category="non-veg"
+          data-name="egg curry">
+
+          <img src="/img/canteen/egg currry.jpg" alt="Egg Curry">
+
+          <div class="cn-food-info">
+            <span class="cn-food-tag">NON-VEG</span>
+            <h3>Egg Curry</h3>
+            <p>Egg curry prepared with a flavourful masala.</p>
+
+            <a
+              href="https://wa.me/919422124838?text=Hello%2C%20I%20want%20to%20enquire%20about%20Egg%20Curry."
+              target="_blank"
+              rel="noopener">
+              Enquire on WhatsApp ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- FISH THALI -->
+        <article class="cn-food-card"
+          data-category="seafood"
+          data-name="fish thali">
+
+          <img src="/img/canteen/fish thali.jpg" alt="Fish Thali">
+
+          <div class="cn-food-info">
+            <span class="cn-food-tag">SEAFOOD</span>
+            <h3>Fish Thali</h3>
+            <p>Enjoy coastal-style fish preparations.</p>
+
+            <a
+              href="https://wa.me/919422124838?text=Hello%2C%20I%20want%20to%20enquire%20about%20Fish%20Thali."
+              target="_blank"
+              rel="noopener">
+              Enquire on WhatsApp ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- BANGDA THALI -->
+        <article class="cn-food-card"
+          data-category="seafood"
+          data-name="bangda thali">
+
+          <img src="/img/canteen/bangda thalio.jpg" alt="Bangda Thali">
+
+          <div class="cn-food-info">
+            <span class="cn-food-tag">SEAFOOD</span>
+            <h3>Bangda Thali</h3>
+            <p>Enjoy traditional Konkan-style Bangda fish.</p>
+
+            <a
+              href="https://wa.me/919422124838?text=Hello%2C%20I%20want%20to%20enquire%20about%20Bangda%20Thali."
+              target="_blank"
+              rel="noopener">
+              Enquire on WhatsApp ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- SOLKADHI -->
+        <article class="cn-food-card"
+          data-category="beverages"
+          data-name="solkadhi">
+
+          <img src="/img/canteen/solkadi.jpg" alt="Solkadhi">
+
+          <div class="cn-food-info">
+            <span class="cn-food-tag">BEVERAGE</span>
+            <h3>Solkadhi</h3>
+            <p>A refreshing traditional Konkan drink.</p>
+
+            <a
+              href="https://wa.me/919422124838?text=Hello%2C%20I%20want%20to%20enquire%20about%20Solkadhi."
+              target="_blank"
+              rel="noopener">
+              Enquire on WhatsApp ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- COLD DRINKS -->
+        <article class="cn-food-card"
+          data-category="beverages"
+          data-name="cold drinks">
+
+          <img src="/img/canteen/cold drinjg.jpg" alt="Cold Drinks">
+
+          <div class="cn-food-info">
+            <span class="cn-food-tag">BEVERAGE</span>
+            <h3>Cold Drinks</h3>
+            <p>Chilled refreshments to enjoy with your meal.</p>
+
+            <a
+              href="https://wa.me/919422124838?text=Hello%2C%20I%20want%20to%20enquire%20about%20Cold%20Drinks."
+              target="_blank"
+              rel="noopener">
+              Enquire on WhatsApp ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="cn-no-results" id="cnNoResults" hidden>
+        No food items found.
+      </p>
+
+    </section>
+
+    <!-- ENQUIRY -->
+    <section class="cn-enquiry" id="contact">
+
+      <span class="cn-eyebrow">PLAN YOUR MEAL</span>
+
+      <h2>Good food is part of a good holiday.</h2>
+
+      <p>
+        Contact us for food availability and menu details.
+      </p>
+
+      <a
+        href="https://wa.me/919422124838?text=Hello%2C%20I%20want%20to%20enquire%20about%20canteen%20food."
+        target="_blank"
+        rel="noopener">
+        Enquire on WhatsApp ↗
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="cn-footer">
+
+    <a href="/" class="cn-logo">
+      GH <span>CANTEEN</span>
+    </a>
+
+    <p>Gajanan Holiday Home · Tarkarli, Sindhudurg</p>
+
+    <p>
+      © <span id="cnYear"></span>
+      Gajanan Holiday Home. All rights reserved.
+    </p>
+
+  </footer>
+
+</body>
+</html>

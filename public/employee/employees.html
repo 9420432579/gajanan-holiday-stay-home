@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#103f3b">
+
+  <title>Employee Management | Gajanan Holiday Home</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/employee/employees.css">
+  <script src="/employee/employees.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/admin/dashboard.html">
+      <span class="brand-icon">G</span>
+      <span>
+        <strong>Gajanan</strong>
+        <small>HOLIDAY HOME · ADMIN</small>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <a class="back-btn" href="/admin/dashboard.html">← Dashboard</a>
+      <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">STAFF MANAGEMENT</p>
+        <h1>Employee Management</h1>
+        <p>Manage your hotel employees from one place.</p>
+      </div>
+      <button id="addEmployeeBtn" class="primary-btn" type="button">
+        + Add Employee
+      </button>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Total Employees</span>
+        <h2 id="employeeCount">0</h2>
+      </article>
+      <article class="stat-card">
+        <span>Active Employees</span>
+        <h2 id="activeCount">0</h2>
+      </article>
+      <article class="stat-card">
+        <span>Inactive Employees</span>
+        <h2 id="inactiveCount">0</h2>
+      </article>
+    </section>
+
+    <section class="panel" id="employeeFormPanel" hidden>
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">EMPLOYEE PROFILE</p>
+          <h2 id="formTitle">Add New Employee</h2>
+        </div>
+        <button id="closeFormBtn" class="back-btn" type="button">Close</button>
+      </div>
+
+      <form id="employeeForm">
+        <input type="hidden" id="employeeId">
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="firstName">First Name *</label>
+            <input id="firstName" maxlength="100" required>
+          </div>
+
+          <div class="field">
+            <label for="middleName">Middle Name</label>
+            <input id="middleName" maxlength="100">
+          </div>
+
+          <div class="field">
+            <label for="lastName">Last Name *</label>
+            <input id="lastName" maxlength="100" required>
+          </div>
+
+          <div class="field">
+            <label for="mobile">Mobile *</label>
+            <input id="mobile" type="tel" maxlength="20" required>
+          </div>
+
+          <div class="field">
+            <label for="department">Department *</label>
+            <select id="department" required>
+              <option value="Front Office">Front Office</option>
+              <option value="Housekeeping">Housekeeping</option>
+              <option value="Kitchen">Kitchen</option>
+              <option value="Maintenance">Maintenance</option>
+              <option value="Accounts">Accounts</option>
+              <option value="Security">Security</option>
+              <option value="Management">Management</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="designation">Designation *</label>
+            <input id="designation" value="Reception" maxlength="100" required>
+          </div>
+
+          <div class="field">
+            <label for="joiningDate">Joining Date *</label>
+            <input id="joiningDate" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="monthlySalary">Monthly Salary (₹) *</label>
+            <input id="monthlySalary" type="number" min="0" step="0.01" required>
+          </div>
+
+          <div class="field">
+            <label for="status">Status *</label>
+            <select id="status" required>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="photo">Employee Photo</label>
+            <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+            <small>JPG, PNG or WebP. Maximum 5 MB.</small>
+          </div>
+        </div>
+
+        <p id="formMessage" role="status"></p>
+
+        <div class="form-actions">
+          <button id="saveEmployeeBtn" class="primary-btn" type="submit">
+            Save Employee
+          </button>
+          <button id="cancelEditBtn" class="back-btn" type="button">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">EMPLOYEE DIRECTORY</p>
+          <h2>All Employees</h2>
+        </div>
+        <button id="refreshEmployees" class="back-btn" type="button">
+          ↻ Refresh
+        </button>
+      </div>
+
+      <div class="filters">
+        <input id="employeeSearch" type="search"
+               placeholder="Search by ID, name, mobile or department...">
+
+        <select id="statusFilter">
+          <option value="all">All Statuses</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+
+      <p id="listMessage" role="status"></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Employee ID</th>
+              <th>Photo</th>
+              <th>Name</th>
+              <th>Mobile</th>
+              <th>Department</th>
+              <th>Designation</th>
+              <th>Joining Date</th>
+              <th>Salary</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="employeesTable">
+            <tr><td colspan="10">Loading employees...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

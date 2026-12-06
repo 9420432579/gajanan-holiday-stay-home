@@ -1,0 +1,738 @@
+
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+      name="description"
+      content="Stay at Gajanan Holiday Stay Home in Tarkarli, Sindhudurg, Maharashtra. Explore rooms, check availability and plan your coastal holiday."
+    >
+    <meta name="theme-color" content="#0d4b50">
+
+  <title>Gajanan Holiday Stay Home | Tarkarli</title>
+
+    <link rel="stylesheet" href="/chatbot.css">
+    <link rel="stylesheet" href="/style.css">
+
+    <script src="/theme.js" defer></script>
+
+    <!-- Gajanan Holiday Home Chatbot -->
+  <div id="gajanan-chatbot"></div>
+
+  <script src="/chatbot.js" defer></script>
+
+    <script src="/script.js" defer></script>
+    <script src="/js/experience.js" defer></script>
+
+    <script>
+      "use strict";
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const yearElement = document.getElementById("currentYear");
+
+        if (yearElement) {
+          yearElement.textContent = String(new Date().getFullYear());
+        }
+
+        const dropdowns = document.querySelectorAll(".nav-dropdown");
+
+        function closeAllDropdowns() {
+          dropdowns.forEach((dropdown) => {
+            dropdown.classList.remove("open");
+
+            const button = dropdown.querySelector(".nav-drop-btn");
+
+            if (button) {
+              button.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+
+        document.querySelectorAll(".nav-drop-btn").forEach((button) => {
+          button.addEventListener("click", (event) => {
+            event.stopPropagation();
+
+            const dropdown = button.closest(".nav-dropdown");
+            if (!dropdown) return;
+
+            const shouldOpen = !dropdown.classList.contains("open");
+
+            closeAllDropdowns();
+
+            if (shouldOpen) {
+              dropdown.classList.add("open");
+              button.setAttribute("aria-expanded", "true");
+            }
+          });
+        });
+
+        document.querySelectorAll(".nav-dropdown-menu a").forEach((link) => {
+          link.addEventListener("click", closeAllDropdowns);
+        });
+
+        document.addEventListener("click", (event) => {
+          if (
+            event.target instanceof Element &&
+            !event.target.closest(".nav-dropdown")
+          ) {
+            closeAllDropdowns();
+          }
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeAllDropdowns();
+        });
+      });
+    </script>
+  </head>
+
+  <body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Gajanan Holiday Stay Home home">
+    <span class="brand-mark">GH</span>
+    <span>
+      <strong>Gajanan Holiday Stay Home</strong>
+      <small>Tarkarli · Sindhudurg</small>
+    </span>
+  </a>
+    
+
+    <!-- // MOBAIL MENU -->
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#availability">Availability</a>
+
+
+
+  <a href="/Canteen/canteen.html">Canteen</a>
+
+        <a href="/gallery.html">Gallery</a>
+        <a href="/reviews.html">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="/about.html">About</a>
+        <a href="#booking" class="nav-cta">Book a Stay</a>
+          <!-- DARK / LIGHT MODE BUTTON -->
+    <button
+      type="button"
+      class="theme-toggle"
+      id="themeToggle"
+      aria-label="Switch to dark mode">
+      🌙 Dark
+    </button>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- HERO -->
+      <section class="hero" id="home" aria-label="Welcome to Tarkarli">
+        <div class="hero-slides" aria-hidden="true">
+          <div class="hero-slide active" style="background-image: url('/img/s.jpg')"></div>
+          <div class="hero-slide" style="background-image: url('/img/images.jpg')"></div>
+          <div class="hero-slide" style="background-image: url('/img/f.jpg')"></div>
+          <div class="hero-slide" style="background-image: url('/img/h.jpg')"></div>
+        </div>
+
+        <div class="hero-shade"></div>
+
+        <div class="hero-content">
+          <p class="eyebrow">Your coastal escape</p>
+          <h1>Slow down.<br><span>Feel the sea.</span></h1>
+          <p>Make yourself at home near the beautiful shores of Tarkarli, Maharashtra.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#rooms">Explore rooms</a>
+            <a class="button button-light" href="#experience">Discover Tarkarli</a>
+          </div>
+        </div>
+
+        <div class="hero-note">
+          <span class="note-dot"></span>
+          Tarkarli, Sindhudurg, Maharashtra
+        </div>
+      </section>
+
+      <!-- WELCOME STRIP -->
+      <section class="welcome-strip">
+        <div>
+          <span class="strip-icon" aria-hidden="true">☀</span>
+          <span>
+            <strong>A relaxed coastal stay</strong>
+            <small>Comfort, calm and local hospitality</small>
+          </span>
+        </div>
+
+        <div>
+          <span class="strip-icon" aria-hidden="true">⌂</span>
+          <span>
+            <strong>Rooms for your trip</strong>
+            <small>Choose a room to suit your group</small>
+          </span>
+        </div>
+
+        <div>
+          <span class="strip-icon" aria-hidden="true">≈</span>
+          <span>
+            <strong>Explore the Konkan</strong>
+            <small>Beaches, food and local experiences</small>
+          </span>
+        </div>
+      </section>
+
+      <!-- ROOMS -->
+      <section class="section rooms-section" id="rooms">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Stay your way</p>
+            <h2>Find your room</h2>
+          </div>
+          <p>Explore our room options and check availability for your preferred dates.</p>
+        </div>
+
+        <div class="room-grid">
+
+          <article class="room-card">
+            <div class="room-image room-slideshow">
+            <img
+                class="room-slide active"
+                src="/room/cottage/cr.jpeg"
+                alt="Illustrative cottage bedroom"
+              >
+
+              <img
+                class="room-slide"
+                src="/room/cottage/cr1.jpeg"
+                alt="Illustrative cottage room interior"
+                loading="lazy"
+              >
+              <img
+                class="room-slide"
+                src="/room/cottage/cr2.jpeg"
+                alt="Illustrative cottage room interior"
+                loading="lazy"
+              >
+              <span class="room-tag">Simple and comfortable</span>
+            </div>
+
+            <div class="room-body">
+              <h3>Cottage</h3>
+              <p>A welcoming option for couples or solo travellers looking for a restful stay.</p>
+              <ul>
+                <li>Choose AC or Non-AC</li>
+                <li>Subject to availability</li>
+              </ul>
+              <a class="button button-outline" href="/rooms.html?room=Cottage">View Room Details</a>
+              <a class="button button-primary" href="#availability" data-select-room="Cottage">Check Availability</a>
+            </div>
+          </article>
+
+          <article class="room-card">
+            <div class="room-image room-slideshow">
+              <img
+                class="room-slide active"
+                src="/room/delux/dr.jpeg"
+                alt="Illustrative deluxe bedroom"
+                loading="lazy"
+              >
+              <img
+                class="room-slide"
+                src="/room/delux/dr1.jpeg"
+                alt="Illustrative deluxe room interior"
+                loading="lazy"
+              >
+              <span class="room-tag">Extra comfort</span>
+            </div>
+
+            <div class="room-body">
+              <h3>Deluxe Room</h3>
+              <p>A comfortable room option for a relaxing coastal break.</p>
+              <ul>
+                <li>Choose AC or Non-AC</li>
+                <li>Subject to availability</li>
+              </ul>
+              <a class="button button-outline" href="/rooms.html?room=Deluxe">View Room Details</a>
+              <a class="button button-primary" href="#availability" data-select-room="Deluxe">Check Availability</a>
+            </div>
+          </article>
+
+          <article class="room-card">
+            <div class="room-image room-slideshow">
+              <img
+                class="room-slide active"
+                src="/room/supper_delux/sr.jpeg"
+                alt="Illustrative premium deluxe room"
+                loading="lazy"
+              >
+              <img
+                class="room-slide"
+                src="/room/supper_delux/sr1.jpeg"
+                alt="Illustrative premium deluxe sleeping area"
+                loading="lazy"
+              >
+              <span class="room-tag">Premium comfort</span>
+            </div>
+
+            <div class="room-body">
+              <h3>Premium Deluxe Room</h3>
+              <p>A comfortable room option for guests visiting Tarkarli and the Konkan coast.</p>
+              <ul>
+                <li>Choose AC or Non-AC</li>
+                <li>Subject to availability</li>
+              </ul>
+              <a class="button button-outline" href="/rooms.html?room=Premium%20Deluxe">View Room Details</a>
+              <a class="button button-primary" href="#availability" data-select-room="Premium Deluxe">Check Availability</a>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="small-note">
+          Photos are illustrative and may not show the actual rooms.
+          Confirm facilities and room details with the hotel.
+        </p>
+      </section>
+
+      <!-- AVAILABILITY CHECKER -->
+      <section class="section availability-section" id="availability">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Plan your stay</p>
+            <h2>Check Room Availability</h2>
+          </div>
+          <p>Select your dates and room preferences to check how many rooms are available.</p>
+        </div>
+
+        <form id="availabilityForm" class="booking-form">
+          <div class="form-grid">
+
+            <div class="form-field">
+              <label for="availabilityCheckIn">Check-in date *</label>
+              <input type="date" id="availabilityCheckIn" name="checkIn" required>
+            </div>
+
+            <div class="form-field">
+              <label for="availabilityCheckOut">Check-out date *</label>
+              <input type="date" id="availabilityCheckOut" name="checkOut" required>
+            </div>
+
+            <div class="form-field">
+              <label for="availabilityRoomType">Room type *</label>
+              <select id="availabilityRoomType" name="roomType" required>
+                <option value="">Select a room</option>
+                <option value="Cottage">Cottage</option>
+                <option value="Deluxe">Deluxe Room</option>
+                <option value="Premium Deluxe">Premium Deluxe Room</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="availabilityRoomCount">Number of rooms *</label>
+              <select id="availabilityRoomCount" name="roomCount" required>
+                <option value="1" selected>1 room</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="availabilityAcType">AC preference *</label>
+              <select id="availabilityAcType" name="acType" required>
+                <option value="">Select preference</option>
+                <option value="AC">AC</option>
+                <option value="Non-AC">Non-AC</option>
+              </select>
+            </div>
+
+          </div>
+
+          <button type="submit" class="button button-primary" id="checkAvailabilityButton">
+            Check Availability
+          </button>
+
+          <p id="availabilityMessage" class="form-message" role="status" aria-live="polite"></p>
+
+          <div id="availabilityResults" class="availability-results" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- HOTEL PHOTO UPLOAD -->
+      <section class="section gallery-upload-section" id="hotel-gallery">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Hotel photographs</p>
+            <h2>Photo Gallery</h2>
+          </div>
+          <p>Select hotel photos to preview and upload them.</p>
+        </div>
+
+        <form class="upload-panel" id="photoUploadForm" enctype="multipart/form-data">
+          <div>
+            <strong>Upload hotel photos</strong>
+            <small>Maximum 12 images, 5 MB per image.</small>
+          </div>
+
+          
+
+          <input
+            id="hotelPhotos"
+            name="photos"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            aria-describedby="uploadHelp uploadMessage"
+          >
+
+          <small id="uploadHelp">Accepted formats: JPG, PNG and WebP.</small>
+
+          <button type="submit" class="button button-primary" id="uploadPhotosButton">
+            Upload Photos
+          </button>
+
+          <p id="uploadMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      
+  <!-- EXPLORE TARKARLI -->
+  <section class="experience-section" id="experience">
+
+    <div
+      class="experience-photo"
+      role="img"
+      aria-label="Beautiful Tarkarli coastal scenery">
+    </div>
+
+    <div class="experience-copy">
+
+      <p class="eyebrow">Discover the Beauty of Konkan</p>
+
+      <h2>Explore the Beautiful Beaches of Tarkarli.</h2>
+
+      <p>
+        Experience the beauty of Tarkarli, enjoy peaceful beaches,
+        crystal-clear waters, delicious Konkani food and unforgettable
+        coastal experiences with Gajanan Holiday Stay Home.
+      </p>
+
+    </div>
+
+  </section>
+
+
+      <!-- BOOKING FORM -->
+      <section class="section booking-section" id="booking">
+        <div class="booking-intro">
+          <p class="eyebrow">Start planning</p>
+          <h2>Request a booking</h2>
+          <p>
+            Share your details and preferred dates. Database booking requests remain
+            pending until the hotel confirms them. WhatsApp enquiries are sent separately.
+          </p>
+
+          <div class="booking-detail">
+            <span>01</span>
+            <p><strong>Choose your dates</strong><small>Check-in and check-out dates</small></p>
+          </div>
+
+          <div class="booking-detail">
+            <span>02</span>
+            <p><strong>Tell us your preferences</strong><small>Room type, AC option and guests</small></p>
+          </div>
+
+          <div class="booking-detail">
+            <span>03</span>
+            <p><strong>Wait for confirmation</strong><small>Your request is subject to availability</small></p>
+          </div>
+        </div>
+
+        <form class="booking-form" id="bookingForm" action="/api/bookings" method="post">
+          <div class="form-heading">
+            <h3>Your details</h3>
+            <p>Fields marked * are required.</p>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-field">
+              <label for="firstName">First name *</label>
+              <input id="firstName" name="firstName" type="text" maxlength="100" autocomplete="given-name" required>
+            </div>
+
+            <div class="form-field">
+              <label for="lastName">Last name *</label>
+              <input id="lastName" name="lastName" type="text" maxlength="100" autocomplete="family-name" required>
+            </div>
+
+            <div class="form-field">
+              <label for="email">Email address *</label>
+              <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+            </div>
+
+            <div class="form-field">
+              <label for="phone">Phone number *</label>
+              <input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" required>
+            </div>
+
+            <div class="form-field full-width">
+              <label for="address">Address</label>
+              <textarea id="address" name="address" rows="2" maxlength="200" autocomplete="street-address"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label for="checkIn">Check-in *</label>
+              <input id="checkIn" name="checkIn" type="date" required>
+            </div>
+
+            <div class="form-field">
+              <label for="checkOut">Check-out *</label>
+              <input id="checkOut" name="checkOut" type="date" required>
+            </div>
+
+            <div class="form-field">
+              <label for="roomType">Room type *</label>
+              <select id="roomType" name="roomType" required>
+                <option value="">Select a room</option>
+                <option value="Cottage">Cottage</option>
+                <option value="Deluxe">Deluxe Room</option>
+                <option value="Premium Deluxe">Premium Deluxe Room</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="acType">AC preference *</label>
+              <select id="acType" name="acType" required>
+                <option value="">Select preference</option>
+                <option value="AC">AC</option>
+                <option value="Non-AC">Non-AC</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="guests">Number of guests *</label>
+              <input id="guests" name="guests" type="number" min="1" max="4" value="2" step="1" required>
+              <small>Maximum 4 guests per selected room.</small>
+            </div>
+
+            <div class="form-field">
+              <label for="roomCount">Number of rooms *</label>
+              <select id="roomCount" name="roomCount" required>
+                <option value="1" selected>1 room</option>
+                <option value="2">2 rooms</option>
+                <option value="3">3 rooms</option>
+                <option value="4">4 rooms</option>
+                <option value="5">5 rooms</option>
+                <option value="6">6 rooms</option>
+                <option value="7">7 rooms</option>
+                <option value="8">8 rooms</option>
+                <option value="9">9 rooms</option>
+                <option value="10">10 rooms</option>
+                <option value="11">11 rooms</option>
+                <option value="12">12 rooms</option>
+                <option value="13">13 rooms</option>
+                <option value="14">14 rooms</option>
+                <option value="15">15 rooms</option>
+                <option value="16">16 rooms</option>
+                <option value="17">17 rooms</option>
+              </select>
+            </div>
+
+            <fieldset class="booking-options">
+              <legend>Choose booking method</legend>
+
+              <!-- <label>
+                <input type="radio" name="bookingOption" value="database" checked>
+                Save pending booking request
+              </label> -->
+
+              <label>
+                <input type="radio" name="bookingOption" value="whatsapp">
+                WhatsApp-only enquiry
+              </label>
+            </fieldset>
+
+          </div>
+
+          <button class="button button-primary submit-booking" id="submitButton" type="submit">
+            Send booking request
+          </button>
+
+          <p class="form-message" id="bookingFormMessage" role="status" aria-live="polite"></p>
+
+          <p class="privacy-note">
+            Do not submit payment-card details in this form.
+            Online payments are not enabled yet.
+          </p>
+        </form>
+      </section>
+
+      <!-- CONTACT AND MAP -->
+      <section class="section contact-section" id="contact">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Get in touch</p>
+            <h2>Find us in Tarkarli</h2>
+          </div>
+          <p>For current room rates, availability and booking confirmation, contact the administration.</p>
+        </div>
+
+        <div class="contact-layout">
+
+          <div class="contact-map">
+            <div class="map-heading">
+              <h3>Gajanan Holiday Home Location</h3>
+              <p>Open the map to check directions to the property.</p>
+            </div>
+
+            <div class="map-frame">
+              <iframe
+                title="Gajanan Holiday Home location in Tarkarli"
+                src="https://maps.google.com/maps?q=Gajanan%20Holiday%20Home%20Tarkarli%20Sindhudurg&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+                width="100%"
+                height="350"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <a
+              class="button button-outline"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Gajanan+Holiday+Home+Tarkarli+Sindhudurg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Open Google Maps ↗</a>
+
+            <p class="small-note">Verify the exact property pin before publishing the website.</p>
+          </div>
+
+          <div class="contact-info">
+            <div class="contact-info-heading">
+              <span class="contact-icon" aria-hidden="true">✦</span>
+              <div>
+                <h3>Contact Information</h3>
+                <p>We are happy to help with your stay.</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item-icon" aria-hidden="true">📍</span>
+              <div>
+                <h4>Our Address</h4>
+                <p>Tarkarli, Malvan, Sindhudurg, Maharashtra, India.</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item-icon" aria-hidden="true">📞</span>
+              <div>
+                <h4>Call Us</h4>
+                <p>Speak with us about your stay.</p>
+                <a href="tel:+919422124838">+91 94221 24838</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item-icon" aria-hidden="true">💬</span>
+              <div>
+                <h4>WhatsApp Enquiry</h4>
+                <p>Send your dates and room requirements.</p>
+                <a
+                  href="https://wa.me/919422124838?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20a%20room."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Chat on WhatsApp ↗</a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item-icon" aria-hidden="true">🏡</span>
+              <div>
+                <h4>Room Enquiries</h4>
+                <p>Contact us for room prices, availability and booking confirmation.</p>
+              </div>
+            </div>
+
+            <a
+              class="contact-whatsapp-button"
+              href="https://wa.me/919422124838?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20Gajanan%20Holiday%20Home."
+              target="_blank"
+              rel="noopener noreferrer"
+            >💬 Enquire on WhatsApp</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+    <a class="brand footer-brand" href="#home">
+      <span class="brand-mark">GH</span>
+      <span>
+        <strong>Gajanan Holiday Stay Home</strong>
+        <small>Tarkarli · Sindhudurg</small>
+      </span>
+    </a>
+
+    <p>A coastal stay in the heart of Konkan.</p>
+
+    <p class="copyright">
+      © <span id="currentYear"></span> Gajanan Holiday Stay Home. All rights reserved.
+    </p>
+  </footer>
+
+    <!-- BOOKING DIALOG -->
+    <dialog class="booking-dialog" id="bookingDialog" aria-labelledby="dialogTitle">
+      <button class="dialog-close" id="closeDialog" type="button" aria-label="Close dialog">×</button>
+
+      <div class="dialog-symbol" aria-hidden="true">✓</div>
+
+      <h2 id="dialogTitle">Booking request</h2>
+      <div id="bookingMessage"></div>
+      <button
+    class="button button-primary"
+    id="confirmSaveBookingButton"
+    type="button"
+    hidden>
+    Confirm &amp; Save
+  </button>
+
+      <div class="dialog-actions">
+        <a
+          class="button button-primary"
+          id="whatsappAdminButton"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >Send Enquiry on WhatsApp</a>
+
+        <a class="button button-outline" id="contactAdminButton" href="tel:+919422124838">
+          Call the Hotel
+        </a>
+
+        <button class="button button-primary" id="dialogDone" type="button">Done</button>
+      </div>
+    </dialog>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  </body>
+  </html>

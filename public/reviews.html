@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read and share feedback about Gajanan Holiday Home in Tarkarli, Sindhudurg.">
+  <title>Guest Reviews | Gajanan Holiday Home</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reviews.css">
+  <script src="reviews.js" defer></script>
+  <script src="theme.js" defer></script>
+
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">GH</span>
+      <span class="brand-text">
+        <strong>Gajanan Holiday Home</strong>
+        <small>Tarkarli, Sindhudurg</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+      type="button" aria-label="Open navigation"
+      aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="index.html">Home</a>
+      <a href="index.html#rooms">Rooms</a>
+      <a href="index.html#availability">Availability</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="reviews.html" class="active">Reviews</a>
+      <a href="about.html">About</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#booking" class="nav-cta">Book a Stay</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="reviews-hero">
+      <div class="reviews-hero-content">
+        <span class="reviews-eyebrow">GUEST FEEDBACK</span>
+        <h1>Guest Reviews</h1>
+        <p>
+          Your feedback matters to us. Share your experience
+          and help us make every stay better.
+        </p>
+        <a class="reviews-button" href="#write-review">Write a Review</a>
+      </div>
+    </section>
+
+    <section class="reviews-section">
+      <div class="reviews-container">
+        <div class="reviews-heading">
+          <span class="reviews-eyebrow">YOUR EXPERIENCE MATTERS</span>
+          <h2>What Guests Say</h2>
+          <p>
+            Read guest feedback below. New submissions in this
+            starter version are saved only in this browser.
+          </p>
+        </div>
+
+        <div class="reviews-summary">
+          <div class="summary-item">
+            <strong id="reviewCount">0</strong>
+            <span>Reviews saved here</span>
+          </div>
+          <div class="summary-item">
+            <strong id="averageRating">—</strong>
+            <span>Average rating</span>
+          </div>
+          <div class="summary-item">
+            <strong>★★★★★</strong>
+            <span>Your feedback is welcome</span>
+          </div>
+        </div>
+
+        <div id="reviewsList" class="reviews-list" aria-live="polite">
+          <div class="reviews-empty">
+            <span class="empty-star">☆</span>
+            <h3>Be the first to share feedback</h3>
+            <p>
+              If you have stayed with us, tell us about your experience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="write-review-section" id="write-review">
+      <div class="reviews-container form-container">
+        <div class="reviews-heading">
+          <span class="reviews-eyebrow">SHARE YOUR EXPERIENCE</span>
+          <h2>Write a Review</h2>
+          <p>
+            Please share honest feedback about your stay.
+            Do not include private or sensitive information.
+          </p>
+        </div>
+
+        <form id="reviewForm" class="review-form">
+          <div class="form-field">
+            <label for="guestName">Your name</label>
+            <input
+              id="guestName"
+              name="guestName"
+              type="text"
+              maxlength="60"
+              placeholder="Enter your name"
+              required
+            >
+          </div>
+
+          <fieldset class="rating-field">
+            <legend>Your rating</legend>
+            <div class="star-picker" role="radiogroup"
+              aria-label="Choose a rating from one to five stars">
+              <input type="radio" name="rating" id="rating1" value="1" required>
+              <label for="rating1" title="1 star">★</label>
+
+              <input type="radio" name="rating" id="rating2" value="2">
+              <label for="rating2" title="2 stars">★</label>
+
+              <input type="radio" name="rating" id="rating3" value="3">
+              <label for="rating3" title="3 stars">★</label>
+
+              <input type="radio" name="rating" id="rating4" value="4">
+              <label for="rating4" title="4 stars">★</label>
+
+              <input type="radio" name="rating" id="rating5" value="5">
+              <label for="rating5" title="5 stars">★</label>
+            </div>
+          </fieldset>
+
+          <div class="form-field">
+            <label for="reviewText">Your feedback</label>
+            <textarea
+              id="reviewText"
+              name="reviewText"
+              rows="5"
+              minlength="10"
+              maxlength="1000"
+              placeholder="Tell us about your experience..."
+              required
+            ></textarea>
+            <small>10–1000 characters</small>
+          </div>
+
+          <p class="form-notice">
+            Demo mode: your review is saved in this browser only.
+            It is not sent to the hotel or other visitors.
+          </p>
+
+          <button class="reviews-button submit-button" type="submit">
+            Submit Review
+          </button>
+
+          <p id="formMessage" class="form-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="reviews-cta">
+      <h2>Planning a Stay in Tarkarli?</h2>
+      <p>Explore our rooms or contact us about your visit.</p>
+      <a class="reviews-button button-light" href="index.html#rooms">
+        Explore Rooms
+      </a>
+      <a class="reviews-button button-outline"
+        href="https://wa.me/919422124838"
+        target="_blank" rel="noopener noreferrer">
+        WhatsApp Us
+      </a>
+    </section>
+  </main>
+
+  <footer class="reviews-footer">
+    <p>© <span id="currentYear"></span> Gajanan Holiday Home</p>
+    <p>Tarkarli, Sindhudurg, Maharashtra, India</p>
+    <a href="index.html">Back to Home</a>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Guest reviews for Gajanan Holiday Home, Tarkarli, Sindhudurg.">
+
+    <title>Guest Reviews | Gajanan Holiday Home</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Existing website CSS -->
+    <link rel="stylesheet" href="/style.css">
+
+    <!-- Existing Dashboard CSS -->
+    <link rel="stylesheet" href="/css/dashboard.css">
+
+    <!-- Reviews page CSS -->
+    <style>
+        .reviews-page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 35px 24px;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .reviews-heading {
+            margin-bottom: 30px;
+        }
+
+        .reviews-heading h1 {
+            font-family: 'Playfair Display', serif;
+            color: #253b32;
+            font-size: clamp(30px, 4vw, 42px);
+            margin-bottom: 10px;
+        }
+
+        .reviews-heading p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .reviews-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .review-form-card,
+        .reviews-list-card {
+            background: #fff;
+            padding: 24px;
+            border: 1px solid #e8e8e8;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            min-width: 0;
+        }
+
+        .review-form-card h2,
+        .reviews-list-card h2 {
+            color: #253b32;
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin: 0 0 20px;
+        }
+
+        .review-field {
+            margin-bottom: 17px;
+        }
+
+        .review-field label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .review-field input,
+        .review-field select,
+        .review-field textarea {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5d5d5;
+            border-radius: 8px;
+            box-sizing: border-box;
+            background: #fff;
+            color: #333;
+            font: inherit;
+        }
+
+        .review-field textarea {
+            min-height: 125px;
+            resize: vertical;
+        }
+
+        .review-field input:focus,
+        .review-field select:focus,
+        .review-field textarea:focus {
+            outline: 2px solid #9cb9a8;
+            border-color: #315c45;
+        }
+
+        .review-submit-btn,
+        .refresh-reviews-btn {
+            padding: 11px 17px;
+            border: 0;
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .review-submit-btn {
+            width: 100%;
+            background: #315c45;
+            color: #fff;
+        }
+
+        .review-submit-btn:hover {
+            background: #244633;
+        }
+
+        .refresh-reviews-btn {
+            background: #edf3ef;
+            color: #315c45;
+        }
+
+        .reviews-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .reviews-toolbar h2 {
+            margin-bottom: 0;
+        }
+
+        .review-count {
+            color: #666;
+            margin-bottom: 18px;
+        }
+
+        .guest-review-card {
+            border: 1px solid #e8e8e8;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .guest-review-card h3 {
+            color: #253b32;
+            font-size: 17px;
+            margin: 0 0 8px;
+        }
+
+        .guest-review-stars {
+            color: #e4a11b;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .guest-review-text {
+            color: #555;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .guest-review-date {
+            color: #888;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .reviews-message {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .reviews-back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #315c45;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .reviews-back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 760px) {
+            .reviews-page {
+                padding: 24px 14px;
+            }
+
+            .reviews-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .review-form-card,
+            .reviews-list-card {
+                padding: 18px;
+            }
+        }
+    </style>
+
+    <!-- Existing Dashboard JavaScript -->
+    <script src="/js/dashboard.js" defer></script>
+
+    <!-- Reviews functionality -->
+    <script src="/js/reviews.js" defer></script>
+</head>
+
+<body>
+
+    <!--
+      IMPORTANT:
+      Insert the actual sidebar and header HTML from your existing
+      dashboard.html here. Linking dashboard.css alone does not
+      create the sidebar or header.
+    -->
+
+    <main class="reviews-page">
+
+        <header class="reviews-heading">
+            <h1>Guest Reviews</h1>
+            <p>
+                Read guest feedback and share your experience at
+                Gajanan Holiday Home, Tarkarli.
+            </p>
+        </header>
+
+        <div class="reviews-layout">
+
+            <!-- Submit Review -->
+            <section class="review-form-card">
+                <h2>Share Your Experience</h2>
+
+                <form id="reviewForm">
+
+                    <div class="review-field">
+                        <label for="guestName">Your Name</label>
+                        <input
+                            type="text"
+                            id="guestName"
+                            name="name"
+                            placeholder="Enter your name"
+                            maxlength="100"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="review-field">
+                        <label for="guestRating">Your Rating</label>
+                        <select id="guestRating" name="rating" required>
+                            <option value="">Select your rating</option>
+                            <option value="5">★★★★★ - Excellent</option>
+                            <option value="4">★★★★ - Very Good</option>
+                            <option value="3">★★★ - Good</option>
+                            <option value="2">★★ - Fair</option>
+                            <option value="1">★ - Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="review-field">
+                        <label for="guestReview">Your Review</label>
+                        <textarea
+                            id="guestReview"
+                            name="review"
+                            placeholder="Tell us about your experience..."
+                            maxlength="2000"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="review-submit-btn">
+                        Submit Review
+                    </button>
+
+                    <p
+                        id="reviewsMessage"
+                        class="reviews-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+            </section>
+
+            <!-- Display Reviews -->
+            <section class="reviews-list-card">
+
+                <div class="reviews-toolbar">
+                    <h2>What Our Guests Say</h2>
+
+                    <button
+                        type="button"
+                        id="refreshReviews"
+                        class="refresh-reviews-btn"
+                    >
+                        Refresh
+                    </button>
+                </div>
+
+                <p class="review-count">
+                    Total Reviews:
+                    <strong id="reviewCount">0</strong>
+                </p>
+
+                <div id="reviewsList" aria-live="polite">
+                    <p>Loading reviews...</p>
+                </div>
+
+            </section>
+
+        </div>
+
+        <a href="/" class="reviews-back-link">
+            &larr; Back to Home
+        </a>
+
+    </main>
+
+</body>
+</html>
+```

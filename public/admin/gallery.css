@@ -1,0 +1,373 @@
+
+/* ==========================================
+   GAJANAN HOLIDAY HOME - PHOTO GALLERY
+========================================== */
+
+.gallery-page {
+  min-height: 60vh;
+  background: #faf8f3;
+  color: #183a38;
+}
+
+.gallery-hero {
+  padding: 76px 24px 64px;
+  text-align: center;
+  color: #fff;
+  background:
+    linear-gradient(135deg, rgba(8, 48, 49, .96), rgba(13, 75, 80, .88));
+}
+
+.gallery-eyebrow {
+  margin: 0 0 12px;
+  color: #e7d4a5;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.gallery-hero h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.15;
+}
+
+.gallery-hero > p:not(.gallery-eyebrow) {
+  max-width: 620px;
+  margin: 18px auto 0;
+  color: #e4eeee;
+  line-height: 1.8;
+}
+
+.gallery-back-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.gallery-back-link:hover {
+  color: #e7d4a5;
+}
+
+.gallery-section {
+  width: min(1200px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 56px 0 76px;
+}
+
+.gallery-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.gallery-heading h2 {
+  margin: 0 0 9px;
+  color: #164d4b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.gallery-heading p {
+  margin: 0;
+  color: #687773;
+  line-height: 1.7;
+}
+
+.gallery-count {
+  flex-shrink: 0;
+  color: #47635f;
+  font-size: .9rem;
+}
+
+/* Responsive multi-photo grid */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.gallery-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e6e6dc;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(17, 55, 48, .06);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(17, 55, 48, .13);
+}
+
+.gallery-photo-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: #e9ede8;
+  cursor: zoom-in;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-photo-button:focus-visible {
+  outline: 3px solid #0d7770;
+  outline-offset: -3px;
+}
+
+.gallery-photo-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.gallery-card:hover .gallery-photo-button img {
+  transform: scale(1.045);
+}
+
+.gallery-card-info {
+  padding: 13px 15px 16px;
+}
+
+.gallery-card-info h3 {
+  margin: 0;
+  color: #164d4b;
+  font-size: 1rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.gallery-card-info p {
+  margin: 6px 0 0;
+  color: #7a8580;
+  font-size: .83rem;
+  line-height: 1.5;
+}
+
+/* Loading, empty and error states */
+
+.gallery-state {
+  grid-column: 1 / -1;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 30px;
+  border: 1px dashed #c9d5cf;
+  border-radius: 15px;
+  color: #61736c;
+  text-align: center;
+}
+
+.gallery-state p {
+  margin: 0;
+}
+
+.gallery-state h3 {
+  margin: 0;
+  color: #164d4b;
+}
+
+.gallery-state .button {
+  margin-top: 8px;
+}
+
+.gallery-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #dce6df;
+  border-top-color: #0d7770;
+  border-radius: 50%;
+  animation: gallery-spin .8s linear infinite;
+}
+
+@keyframes gallery-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.gallery-message {
+  margin-top: 18px;
+  color: #8b3e30;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* Full-size image preview */
+
+.photo-lightbox {
+  position: fixed;
+  width: min(1000px, calc(100% - 30px));
+  max-width: 1000px;
+  max-height: 92vh;
+  padding: 52px 58px 42px;
+  overflow: auto;
+  border: 0;
+  border-radius: 16px;
+  background: #102321;
+  color: #fff;
+}
+
+.photo-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.photo-lightbox::backdrop {
+  background: rgba(0, 0, 0, .84);
+  backdrop-filter: blur(4px);
+}
+
+.photo-lightbox figure {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.photo-lightbox figure img {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.photo-lightbox figcaption {
+  margin-top: 14px;
+  color: #e7eae7;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.lightbox-close,
+.lightbox-arrow {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border: 0;
+  color: #fff;
+  background: rgba(255, 255, 255, .13);
+  cursor: pointer;
+}
+
+.lightbox-close {
+  top: 10px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 30px;
+}
+
+.lightbox-arrow {
+  top: 45%;
+  width: 40px;
+  height: 48px;
+  border-radius: 8px;
+  font-size: 32px;
+}
+
+.lightbox-prev {
+  left: 10px;
+}
+
+.lightbox-next {
+  right: 10px;
+}
+
+.lightbox-close:hover,
+.lightbox-arrow:hover {
+  background: #0d7770;
+}
+
+.lightbox-position {
+  margin: 12px 0 0;
+  color: #c7d6d0;
+  font-size: .85rem;
+}
+
+/* Small screens */
+
+@media (max-width: 850px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .gallery-hero {
+    padding: 60px 20px 50px;
+  }
+
+  .gallery-section {
+    width: min(100% - 30px, 700px);
+    padding: 40px 0 55px;
+  }
+}
+
+@media (max-width: 520px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .gallery-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gallery-hero {
+    padding: 48px 18px 42px;
+  }
+
+  .gallery-section {
+    width: calc(100% - 28px);
+  }
+
+  .gallery-card-info {
+    padding: 13px;
+  }
+
+  .photo-lightbox {
+    width: calc(100% - 16px);
+    padding: 54px 42px 30px;
+  }
+
+  .photo-lightbox figure img {
+    max-height: 65vh;
+  }
+
+  .lightbox-prev {
+    left: 3px;
+  }
+
+  .lightbox-next {
+    right: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-card,
+  .gallery-photo-button img {
+    transition: none;
+  }
+
+  .gallery-spinner {
+    animation-duration: 2s;
+  }
+}
